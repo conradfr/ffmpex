@@ -192,7 +192,9 @@ defmodule FFmpex do
   defp validate_contexts!(contexts, required) when is_list(contexts) do
     unless Enum.member?(contexts, required), do: raise ArgumentError
   end
-
+  
+  defp format_output({:ok, %{out: stdout, err: stderr}}), do:
+    {:ok, stdout, stderr}
   defp format_output({:ok, %{out: stdout}}), do:
     {:ok, stdout}
   defp format_output({:error, reason}) when is_binary(reason), do:
